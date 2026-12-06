@@ -16,33 +16,96 @@ const commands = [
  {id:"title",name:"Ekran yazısı",cmd:"/title",category:"Oyuncu",desc:"Oyuncunun ekranında başlık veya alt yazı gösterir.",search:"yazı mesaj başlık ekran duyuru",syntax:"/title <oyuncu> <title|subtitle|actionbar> <metin>",example:"/title @a title Merhaba!",details:["@a tüm oyuncuları hedefler.","title büyük başlık gösterir.","subtitle alt başlık, actionbar ise ekranın altındaki kısa yazıyı gösterir."],tip:"Metni komutun sonuna yaz. Özel karakterler ve boşluklarda tırnak kullanımı gerekebilir."}
 ];
 
-const grid=document.getElementById("commandGrid"), search=document.getElementById("searchInput"), count=document.getElementById("resultCount"), empty=document.getElementById("emptyState"), title=document.getElementById("resultsTitle");
-let category="Tümü";
-document.getElementById("allCount").textContent=commands.length;
-function render(){
- const q=search.value.trim().toLocaleLowerCase("tr");
- const found=commands.filter(c=>(category==="Tümü"||c.category===category)&&(!q||[c.name,c.cmd,c.desc,c.search,c.category].join(" ").toLocaleLowerCase("tr").includes(q)));
- grid.innerHTML=found.map(c=>`<button class="command-card" data-id="${c.id}"><div class="card-top"><span class="card-category">${c.category}</span><span class="arrow">↗</span></div><h3>${c.name}</h3><p>${c.desc}</p><span class="command-name">${c.cmd}</span></button>`).join("");
- count.textContent=found.length+" komut";
- title.textContent=q?`“${search.value.trim()}” arama sonuçları`:category==="Tümü"?"Komutları keşfet":category+" komutları";
- empty.classList.toggle("hidden",found.length!==0);
- grid.classList.toggle("hidden",found.length===0);
+const grid = document.getElementById("commandGrid");
+const search = document.getElementById("searchInput");
+const count = document.getElementById("resultCount");
+const empty = document.getElementById("emptyState");
+const title = document.getElementById("resultsTitle");
+let category = "Tümü";
+
+if (!grid || !search || !count || !empty || !title) {
+  console.error("BlokKomut: Gerekli HTML alanları bulunamadı.");
+} else {
+  document.getElementById("allCount").textContent = commands.length;
+
+  function render() {
+    const q = search.value.trim().toLocaleLowerCase("tr-TR");
+    const found = commands.filter(c =>
+      (category === "Tümü" || c.category === category) &&
+      (!q || [c.name, c.cmd, c.desc, c.search, c.category].join(" ").toLocaleLowerCase("tr-TR").includes(q))
+    );
+    grid.innerHTML = found.map(c =>
+      '<button class="command-card" data-id="' + c.id + '">' +
+      '<div class="card-top"><span class="card-category">' + c.category + '</span><span class="arrow">↗</span></div>' +
+      '<h3>' + c.name + '</h3><p>' + c.desc + '</p><span class="command-name">' + c.cmd + '</span></button>'
+    ).join("");
+    count.textContent = found.length + " komut";
+    title.textContent = q ? "“" + search.value.trim() + "” arama sonuçları" :
+      (category === "Tümü" ? "Komutları keşfet" : category + " komutları");
+    empty.classList.toggle("hidden", found.length !== 0);
+    grid.classList.toggle("hidden", found.length === 0);
+  }
+
+  function showDetail(c) {
+    const backdrop = document.createElement("div");
+    backdrop.className = "modal-backdrop";
+    backdrop.innerHTML =
+      '<article class="modal" role="dialog" aria-modal="true" aria-label="' + c.name + ' komutu">' +
+      '<div class="modal-head"><div><span class="card-category">' + c.category + '</span><h2>' + c.name +
+      ' <span class="green">(' + c.cmd + ')</span></h2></div><button class="close" aria-label="Kapat">✕</button></div>' +
+      '<p class="modal-desc">' + c.desc + '</p>' +
+      '<div class="detail-label">KULLANIM ŞEKLİ</div><div class="codebox"><code></code><button class="copy">Kopyala</button></div>' +
+      '<div class="detail-label">ÖRNEK KOMUT</div><div class="codebox"><code></code><button class="copy">Kopyala</button></div>' +
+      '<div class="detail-label">PARAMETRELER VE AÇIKLAMALAR</div><ul class="detail-list">' +
+      c.details.map(x => '<li>' + x + '</li>').join("") + '</ul><div class="tip"><strong>Not:</strong> ' + c.tip + '</div></article>';
+    const codes = backdrop.querySelectorAll(".codebox code");
+    const copyButtons = backdrop.querySelectorAll(".copy");
+    codes[0].textContent = c.syntax;
+    codes[1].textContent = c.example;
+    copyButtons.forEach((b, i) => {
+      b.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(i === 0 ? c.syntax : c.example);
+          b.textContent = "Kopyalandı ✓";
+        } catch {
+          b.textContent = "Kopyalanamadı";
+        }
+      });
+    });
+    document.body.appendChild(backdrop);
+    backdrop.querySelector(".close").addEventListener("click", () => backdrop.remove());
+    backdrop.addEventListener("click", e => { if (e.target === backdrop) backdrop.remove(); });
+  }
+
+  grid.addEventListener("click", e => {
+    const card = e.target.closest("[data-id]");
+    if (card) {
+      const command = commands.find(c => c.id === card.dataset.id);
+      if (command) showDetail(command);
+    }
+  });
+
+  const searchForm = document.getElementById("searchForm");
+  const searchButton = document.getElementById("searchButton");
+  if (searchForm) searchForm.addEventListener("submit", e => { e.preventDefault(); render(); });
+  if (searchButton) searchButton.addEventListener("click", render);
+  search.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); render(); }
+  });
+  search.addEventListener("input", render);
+
+  document.querySelectorAll(".category").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".category").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    category = b.dataset.category;
+    render();
+  }));
+  document.querySelectorAll("[data-search]").forEach(b => b.addEventListener("click", () => {
+    search.value = b.dataset.search;
+    category = "Tümü";
+    document.querySelectorAll(".category").forEach(x => x.classList.toggle("active", x.dataset.category === "Tümü"));
+    render();
+    search.focus();
+  }));
+  render();
 }
-function showDetail(c){
- const backdrop=document.createElement("div");backdrop.className="modal-backdrop";
- backdrop.innerHTML=`<article class="modal" role="dialog" aria-modal="true" aria-label="${c.name} komutu"><div class="modal-head"><div><span class="card-category">${c.category}</span><h2>${c.name} <span class="green">(${c.cmd})</span></h2></div><button class="close" aria-label="Kapat">✕</button></div><p class="modal-desc">${c.desc}</p><div class="detail-label">KULLANIM ŞEKLİ</div><div class="codebox"><code>${c.syntax}</code><button class="copy" data-copy="${c.syntax.replaceAll('"','&quot;')}">Kopyala</button></div><div class="detail-label">ÖRNEK KOMUT</div><div class="codebox"><code>${c.example}</code><button class="copy" data-copy="${c.example}">Kopyala</button></div><div class="detail-label">PARAMETRELER VE AÇIKLAMALAR</div><ul class="detail-list">${c.details.map(x=>`<li>${x}</li>`).join("")}</ul><div class="tip"><strong>Not:</strong> ${c.tip}</div></article>`;
- document.body.appendChild(backdrop);
- backdrop.querySelector(".close").onclick=()=>backdrop.remove();
- backdrop.addEventListener("click",e=>{if(e.target===backdrop)backdrop.remove()});
- backdrop.querySelectorAll(".copy").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Kopyalandı ✓";setTimeout(()=>b.textContent="Kopyala",1300)}catch{b.textContent="Kopyalanamadı"}});
- document.addEventListener("keydown",function esc(e){if(e.key==="Escape"){backdrop.remove();document.removeEventListener("keydown",esc)}});
-}
-grid.addEventListener("click",e=>{const card=e.target.closest("[data-id]");if(card){const c=commands.find(x=>x.id===card.dataset.id);if(c)showDetail(c)}});
-const searchForm=document.getElementById("searchForm");
-searchForm.addEventListener("submit",e=>{e.preventDefault();render();search.blur()});
-document.getElementById("searchButton").addEventListener("click",()=>{render();search.blur()});
-search.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();render();search.blur()}});
-search.addEventListener("input",render);
-document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.category;render()}));
-document.querySelectorAll("[data-search]").forEach(b=>b.addEventListener("click",()=>{search.value=b.dataset.search;category="Tümü";document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x.dataset.category==="Tümü"));render();search.focus()}));
-render();
