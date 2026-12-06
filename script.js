@@ -38,6 +38,8 @@ function showDetail(c){
  document.addEventListener("keydown",function esc(e){if(e.key==="Escape"){backdrop.remove();document.removeEventListener("keydown",esc)}});
 }
 grid.addEventListener("click",e=>{const card=e.target.closest("[data-id]");if(card){const c=commands.find(x=>x.id===card.dataset.id);if(c)showDetail(c)}});
+const searchForm=document.getElementById("searchForm");
+searchForm.addEventListener("submit",e=>{e.preventDefault();render();search.blur()});
 search.addEventListener("input",render);
 document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.category;render()}));
 document.querySelectorAll("[data-search]").forEach(b=>b.addEventListener("click",()=>{search.value=b.dataset.search;category="Tümü";document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x.dataset.category==="Tümü"));render();search.focus()}));
