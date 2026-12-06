@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101810">
+  <meta name="description" content="Minecraft Bedrock komutlarını Türkçe ara, öğren ve kopyala.">
+  <title>BlokKomut — Minecraft Bedrock Komut Rehberi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="BlokKomut ana sayfa">
+      <span class="brand-icon">▦</span><span>Blok<span class="green">Komut</span></span>
+    </a>
+    <span class="edition">BEDROCK EDITION</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> MINECRAFT BEDROCK KOMUT KÜTÜPHANESİ</div>
+      <h1>Aradığın komut,<br><span class="green">birkaç saniye uzakta.</span></h1>
+      <p class="subtitle">Komutları Türkçe ara, nasıl kullanıldığını öğren ve tek tıkla kopyala.</p>
+      <label class="search-wrap" for="searchInput">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Örn. doldurma, ışınlanma, eşya verme..." autocomplete="off">
+        <kbd>ARA</kbd>
+      </label>
+      <div class="quick-search">
+        <span>Popüler:</span>
+        <button data-search="doldurma">Doldurma</button>
+        <button data-search="ışınlanma">Işınlanma</button>
+        <button data-search="eşya verme">Eşya verme</button>
+        <button data-search="oyun modu">Oyun modu</button>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="section-heading">
+        <div><span class="section-kicker">KOMUT KÜTÜPHANESİ</span><h2 id="resultsTitle">Komutları keşfet</h2></div>
+        <span class="result-count" id="resultCount">0 komut</span>
+      </div>
+      <div class="layout">
+        <aside class="sidebar">
+          <h3>Kategoriler</h3>
+          <button class="category active" data-category="Tümü"><span>▦</span> Tümü <b id="allCount"></b></button>
+          <button class="category" data-category="Dünya"><span>◈</span> Dünya</button>
+          <button class="category" data-category="Oyuncu"><span>♙</span> Oyuncu</button>
+          <button class="category" data-category="Eşya"><span>⬡</span> Eşya</button>
+          <button class="category" data-category="Yönetim"><span>⚙</span> Yönetim</button>
+          <button class="category" data-category="Bilgi"><span>ⓘ</span> Bilgi</button>
+          <div class="side-note"><strong>İpucu</strong><p>Komut adını, Türkçe karşılığını veya komutun ne yaptığını aratabilirsin.</p></div>
+        </aside>
+        <section class="results-area">
+          <div id="commandGrid" class="command-grid"></div>
+          <div id="emptyState" class="empty hidden">
+            <div>⌕</div><h3>Komut bulunamadı</h3><p>Başka bir kelime dene. Örneğin “doldur” veya “ışınlan”.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer><span class="brand small">▦ Blok<span class="green">Komut</span></span><span>Bağımsız bir Minecraft Bedrock komut rehberi. Resmî Minecraft sitesi değildir.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
