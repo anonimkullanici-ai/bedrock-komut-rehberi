@@ -38,7 +38,7 @@
     <section class="content">
       <div class="section-heading">
         <div><span class="section-kicker">KOMUT KÜTÜPHANESİ</span><h2 id="resultsTitle">Komutları keşfet</h2></div>
-        <span class="result-count" id="resultCount">0 komut</span>
+        <span class="result-count" id="resultCount">15 komut</span>
       </div>
       <div class="layout">
         <aside class="sidebar">
@@ -52,7 +52,23 @@
           <div class="side-note"><strong>İpucu</strong><p>Komut adını, Türkçe karşılığını veya komutun ne yaptığını aratabilirsin.</p></div>
         </aside>
         <section class="results-area">
-          <div id="commandGrid" class="command-grid"></div>
+          <div id="commandGrid" class="command-grid">
+          <button class="command-card" data-id="fill"><div class="card-top"><span class="card-category">Dünya</span><span class="arrow">↗</span></div><h3>Doldurma</h3><p>İki koordinat arasındaki alanı seçtiğin blokla doldurur.</p><span class="command-name">/fill</span></button>
+          <button class="command-card" data-id="tp"><div class="card-top"><span class="card-category">Oyuncu</span><span class="arrow">↗</span></div><h3>Işınlanma</h3><p>Bir oyuncuyu başka bir oyuncuya veya koordinata ışınlar.</p><span class="command-name">/tp</span></button>
+          <button class="command-card" data-id="give"><div class="card-top"><span class="card-category">Eşya</span><span class="arrow">↗</span></div><h3>Eşya verme</h3><p>Belirttiğin oyuncunun envanterine eşya verir.</p><span class="command-name">/give</span></button>
+          <button class="command-card" data-id="gamemode"><div class="card-top"><span class="card-category">Oyuncu</span><span class="arrow">↗</span></div><h3>Oyun modu</h3><p>Oyuncunun oyun modunu değiştirir.</p><span class="command-name">/gamemode</span></button>
+          <button class="command-card" data-id="time"><div class="card-top"><span class="card-category">Dünya</span><span class="arrow">↗</span></div><h3>Zaman ayarlama</h3><p>Dünyanın saatini değiştirir veya zamanı ilerletir.</p><span class="command-name">/time</span></button>
+          <button class="command-card" data-id="weather"><div class="card-top"><span class="card-category">Dünya</span><span class="arrow">↗</span></div><h3>Hava durumu</h3><p>Dünyadaki hava durumunu değiştirir.</p><span class="command-name">/weather</span></button>
+          <button class="command-card" data-id="effect"><div class="card-top"><span class="card-category">Oyuncu</span><span class="arrow">↗</span></div><h3>Efekt verme</h3><p>Oyuncuya hız, güç veya görünmezlik gibi durum efektleri verir.</p><span class="command-name">/effect</span></button>
+          <button class="command-card" data-id="clear"><div class="card-top"><span class="card-category">Eşya</span><span class="arrow">↗</span></div><h3>Envanter temizleme</h3><p>Oyuncunun envanterindeki eşyaları siler.</p><span class="command-name">/clear</span></button>
+          <button class="command-card" data-id="summon"><div class="card-top"><span class="card-category">Dünya</span><span class="arrow">↗</span></div><h3>Varlık çağırma</h3><p>Belirttiğin konumda bir varlık veya canlı oluşturur.</p><span class="command-name">/summon</span></button>
+          <button class="command-card" data-id="setblock"><div class="card-top"><span class="card-category">Dünya</span><span class="arrow">↗</span></div><h3>Blok yerleştirme</h3><p>Belirttiğin koordinata tek bir blok yerleştirir.</p><span class="command-name">/setblock</span></button>
+          <button class="command-card" data-id="clone"><div class="card-top"><span class="card-category">Dünya</span><span class="arrow">↗</span></div><h3>Alan kopyalama</h3><p>Bir bölgedeki blokları başka bir bölgeye kopyalar.</p><span class="command-name">/clone</span></button>
+          <button class="command-card" data-id="kick"><div class="card-top"><span class="card-category">Yönetim</span><span class="arrow">↗</span></div><h3>Oyuncuyu atma</h3><p>Belirttiğin oyuncunun dünyadan ayrılmasını sağlar.</p><span class="command-name">/kick</span></button>
+          <button class="command-card" data-id="list"><div class="card-top"><span class="card-category">Bilgi</span><span class="arrow">↗</span></div><h3>Oyuncuları listeleme</h3><p>Dünyada veya sunucuda bulunan oyuncuları listeler.</p><span class="command-name">/list</span></button>
+          <button class="command-card" data-id="help"><div class="card-top"><span class="card-category">Bilgi</span><span class="arrow">↗</span></div><h3>Yardım</h3><p>Kullanılabilir komutlar hakkında yardım gösterir.</p><span class="command-name">/help</span></button>
+          <button class="command-card" data-id="title"><div class="card-top"><span class="card-category">Oyuncu</span><span class="arrow">↗</span></div><h3>Ekran yazısı</h3><p>Oyuncunun ekranında başlık veya alt yazı gösterir.</p><span class="command-name">/title</span></button>
+          </div>
           <div id="emptyState" class="empty hidden">
             <div>⌕</div><h3>Komut bulunamadı</h3><p>Başka bir kelime dene. Örneğin “doldur” veya “ışınlan”.</p>
           </div>
